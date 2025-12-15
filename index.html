@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carta do Amor 💜</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: black;
+  transition: background 2s ease;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* BOTÃO */
+#startBtn {
+  background: white;
+  color: red;
+  border: none;
+  padding: 20px 40px;
+  font-size: 22px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+/* CENA */
+#scene {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  justify-content: center;
+  align-items: center;
+}
+
+/* PALCO CENTRAL */
+#centerStage {
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+
+/* FORMAS */
+.shape {
+  position: absolute;
+  background: white;
+  animation: build 1.5s forwards;
+}
+
+.square {
+  width: 120px;
+  height: 120px;
+  top: 90px;
+  left: 90px;
+}
+
+.rect {
+  width: 200px;
+  height: 120px;
+  top: 90px;
+  left: 50px;
+}
+
+.triangle {
+  width: 0;
+  height: 0;
+  top: 50px;
+  left: 50px;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-bottom: 120px solid white;
+}
+
+/* CARTA */
+#envelope {
+  width: 260px;
+  height: 180px;
+  background: white;
+  position: absolute;
+  top: 60px;
+  left: 20px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+}
+
+/* SELO */
+#seal {
+  width: 50px;
+  height: 50px;
+  background: purple;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 60px;
+}
+
+#seal::after {
+  content: "💜";
+  position: absolute;
+  top: 10px;
+  left: 13px;
+  font-size: 24px;
+}
+
+/* PAPEL */
+#letter {
+  width: 240px;
+  height: 0;
+  background: white;
+  color: black;
+  position: absolute;
+  bottom: 0;
+  overflow: hidden;
+  transition: height 1.5s;
+  padding: 0 15px;
+}
+
+/* POEMA */
+#poem {
+  display: none;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* TEXTO DESLIZE */
+#swipe {
+  display: none;
+  margin-top: 240px;
+  text-align: center;
+  color: white;
+  font-size: 18px;
+}
+
+/* ANIMAÇÃO */
+@keyframes build {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">APERTE!</button>
+
+<div id="scene">
+  <div id="centerStage">
+
+    <div class="shape square"></div>
+    <div class="shape rect"></div>
+    <div class="shape triangle"></div>
+
+    <div id="envelope">
+      <div id="seal"></div>
+      <div id="letter">
+        <div id="poem">
+          💜 Meu amor é simples, mas infinito<br>
+          🌙 Brilha mesmo quando o mundo escurece<br>
+          ✨ Seu sorriso é meu lugar seguro<br>
+          🌹 Seu nome mora no meu coração<br>
+          💫 Te escolheria em todas as vidas<br>
+          🕊️ Seu abraço acalma minha alma<br>
+          🌸 Você é poesia viva<br>
+          💌 Meu amor cresce só de te olhar<br>
+          🔥 Você é meu melhor destino<br>
+          👑 Sempre será minha escolha
+        </div>
+      </div>
+    </div>
+
+    <div id="swipe">⬆️ Deslize para cima ⬆️</div>
+
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="best-part.mp3" type="audio/mpeg">
+  <source src="best-part.ogg" type="audio/ogg">
+</audio>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const scene = document.getElementById("scene");
+const shapes = document.querySelectorAll(".shape");
+const envelope = document.getElementById("envelope");
+const swipe = document.getElementById("swipe");
+const letter = document.getElementById("letter");
+const poem = document.getElementById("poem");
+const music = document.getElementById("music");
+
+startBtn.onclick = () => {
+  startBtn.style.display = "none";
+  scene.style.display = "flex";
+
+  setTimeout(() => {
+    shapes.forEach(s => s.style.display = "none");
+    envelope.style.display = "flex";
+
+    document.body.style.background =
+      "linear-gradient(180deg, #5a189a, #ff4d6d, #6a040f)";
+
+    music.play();
+    swipe.style.display = "block";
+  }, 1800);
+};
+
+let startY = 0;
+
+document.addEventListener("touchstart", e => {
+  startY = e.touches[0].clientY;
+});
+
+document.addEventListener("touchend", e => {
+  let endY = e.changedTouches[0].clientY;
+  if (startY - endY > 50) {
+    letter.style.height = "260px";
+    poem.style.display = "block";
+    swipe.style.display = "none";
+  }
+});
+</script>
+
+</body>
+</html>
